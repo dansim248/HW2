@@ -188,7 +188,38 @@ public class BigramModel {
      * @pre: fileName is a legal file path
      */
     public void loadModel(String fileName) throws IOException { // Question 4
-        // TODO: implement
+        File fromVocFile = new File(fileName + VOC_FILE_SUFFIX);
+        BufferedReader bufferedVocReader = new BufferedReader(new FileReader(fromVocFile));
+        File fromCountsFile = new File(fileName + COUNTS_FILE_SUFFIX);
+        BufferedReader bufferedCountsReader = new BufferedReader(new FileReader(fromCountsFile));
+        String line;
+
+        // reading from the .voc file
+        line = bufferedVocReader.readLine();
+        int vocabSIze = Integer.parseInt(line.split("\\s+")[0]);
+        String[] newVocabulary = new String[vocabSIze];
+
+        while ((line = bufferedVocReader.readLine()) != null) {
+            String[] parts = line.split(",", 2);
+            newVocabulary[Integer.parseInt(parts[0])] = parts[1];
+        }
+        mVocabulary = newVocabulary;
+        bufferedVocReader.close();
+
+        // reading from the .counts file
+        int[][] newCounts = new int[mVocabulary.length][mVocabulary.length];
+
+        while ((line = bufferedCountsReader.readLine()) != null) {
+            String[] colonParts = line.split(":");
+            String[] indices = colonParts[0].split(",");
+            int x = Integer.parseInt(indices[0]);
+            int y = Integer.parseInt(indices[1]);
+            int count = Integer.parseInt(colonParts[1]);
+
+            newCounts[x][y] = count;
+        }
+        mBigramCounts = newCounts;
+        bufferedCountsReader.close();
     }
 
     /*
