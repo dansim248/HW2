@@ -1,8 +1,10 @@
 package il.ac.tau.cs.software1.bigram;
 
 import java.io.BufferedReader;
+import java.io.BufferedWriter;
 import java.io.File;
 import java.io.FileReader;
+import java.io.FileWriter;
 import java.io.IOException;
 import java.util.Arrays;
 import java.util.Locale;
@@ -145,8 +147,42 @@ public class BigramModel {
      * @pre: fileName is a legal file path
      */
     public void saveModel(String fileName) throws IOException { // Question 3
-        // TODO: implement
+        File toVocFile = new File(fileName + VOC_FILE_SUFFIX);
+        BufferedWriter bufferedVocWriter = new BufferedWriter(new FileWriter(toVocFile));
+        File toCountsFile = new File(fileName + COUNTS_FILE_SUFFIX);
+        BufferedWriter bufferedCountsWriter = new BufferedWriter(new FileWriter(toCountsFile));
+        int n = mVocabulary.length;
+
+        // writing to the .voc file
+        StringBuilder vocFileContent = new StringBuilder();
+
+        vocFileContent.append(String.format("%d words", n));
+        
+        for (int i = 0; i < n; i++) {
+            vocFileContent.append(System.lineSeparator());
+            vocFileContent.append(String.format("%d,%s", i, mVocabulary[i]));
+        }
+
+        bufferedVocWriter.write(vocFileContent.toString());
+        bufferedVocWriter.close();
+        
+        // writing to the .counts file
+        StringBuilder countsFileContent = new StringBuilder();
+        
+        for (int i = 0; i < n; i++) {
+            for (int j = 0; j < n; j++) {
+                int count = mBigramCounts[i][j];
+                if (count != 0) {
+                    countsFileContent.append(String.format("%d,%d:%d", i, j, count));
+                    countsFileContent.append(System.lineSeparator());
+                }
+            }
+        }
+
+        bufferedCountsWriter.write(countsFileContent.toString());
+        bufferedCountsWriter.close();
     }
+
 
     /*
      * @pre: fileName is a legal file path
