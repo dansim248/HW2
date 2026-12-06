@@ -27,7 +27,7 @@ public class NaiveInventory implements Inventory {
 
 	@Override
 	public float getTotalWeight() {
-		float totalWeight = 0;
+		float totalWeight = 0.0f;
 		for (int i = 0; i < size; i++) {
 			Collectible item = items[i];
 			if (item != null) {
